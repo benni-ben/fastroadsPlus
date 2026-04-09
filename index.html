@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <base href="/">
+  <!-- <link rel="icon" href="/favicon_dark.svg" type="image/x-icon" media="(prefers-color-scheme: dark)"> -->
+  <!-- <link rel="icon" href="/favicon_light.svg" type="image/x-icon" media="(prefers-color-scheme: light)"> -->
+  <link rel="preload" href="/fonts/Sono.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/Space.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="manifest" href="/manifest.json" />
+  <title>
+    &#8202;f&#8202;a&#8202;s&#8202;t&nbsp;&nbsp;r&#8202;o&#8202;a&#8202;d&#8202;s
+  </title>
+
+  <div id="notification"></div>
+  <script src="notifications.js"></script>
+  <style>
+    :root {
+      --sr-white: #f4f2ed;
+
+      --sr-white-0: #f4f2ed00;
+      --sr-white-25: #f4f2ed40;
+      --sr-white-50: #f4f2ed80;
+      --sr-white-75: #f4f2edc0;
+      --sr-white-90: #f4f2ede0;
+
+      --sr-primary: #343c3e;
+      --sr-primary-0: #343c3e00;
+      --sr-primary-25: #343c3e40;
+      --sr-primary-50: #343c3e80;
+      --sr-primary-75: #343c3ec0;
+
+      --sr-secondary: #d2d1cd;
+      --sr-secondary-0: #d2d1cd00;
+      --sr-secondary-25: #d2d1cd40;
+      --sr-secondary-50: #d2d1cd80;
+      --sr-secondary-75: #d2d1cdc0;
+      --sr-secondary-90: #d2d1cdee;
+
+      --sr-tertiary: #7e7c76;
+      --sr-tertiary-0: #7e7c7600;
+      --sr-tertiary-25: #7e7c7640;
+      --sr-tertiary-50: #7e7c7680;
+      --sr-tertiary-75: #7e7c76c0;
+      --sr-tertiary-90: #7e7c76ee;
+
+      --sr-warn: #ff992b;
+
+      --sr-dark: #444444;
+      --sr-darker: #333;
+      --sr-black: #222222;
+
+      --sr-bg: #f4f2ed;
+      --sr-lowlight: #343c3e80;
+
+      color-scheme: light only;
+    }
+
+    @font-face {
+      font-family: Sono;
+      src: url(/fonts/Sono.ttf);
+      font-variant: slashed-zero;
+    }
+
+    @font-face {
+      font-family: Space;
+      src: url(/fonts/Space.ttf);
+      font-variant: slashed-zero;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+      width: 0.6rem;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+      background: var(--sr-primary-25);
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+      background: var(--sr-primary-50);
+    }
+
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--sr-primary);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth !important;
+      font-variant: slashed-zero;
+    }
+
+    body {
+      overflow: hidden;
+      font-family: Space, Helvetica, sans-serif;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+      user-drag: none;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    html {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 16px;
+    }
+
+    @media screen and (orientation: landscape) and (max-width: 1361px) {
+      html {
+        font-size: 14px;
+      }
+    }
+
+    @media screen and (orientation: landscape) and (max-width: 1180px) {
+      html {
+        font-size: 12px;
+      }
+    }
+
+    @media screen and (orientation: portrait) {
+      html {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <script src="alea.min.js"></script>
+
+  <link rel="modulepreload" href="/_app/immutable/entry/start.0d706404.js" />
+  <link rel="modulepreload" href="/_app/immutable/chunks/scheduler.05185c5f.js" />
+  <link rel="modulepreload" href="/_app/immutable/chunks/singletons.0fb222fd.js" />
+  <link rel="modulepreload" href="/_app/immutable/chunks/index.205d685d.js" />
+  <link rel="modulepreload" href="/_app/immutable/chunks/control.c2cf8273.js" />
+  <link rel="modulepreload" href="/_app/immutable/entry/app.21ab72c4.js" />
+  <link rel="modulepreload" href="/_app/immutable/chunks/index.2e86b85f.js" />
+</head>
+<div id="station"
+  style="display: flex; background-color: transparent; position: fixed; top: 0; right: 0; z-index: 55550; pointer-events: none; color: white; font-size: medium;">
+</div>
+
+<body data-sveltekit-preload-data="hover">
+  <div style="display: contents">
+    <script>
+      {
+        __sveltekit_feqks6 = {
+          base: "",
+          env: { PUBLIC_DRIFTMAS: "false", PUBLIC_ELECTRON: "false" },
+        };
+        const element = document.currentScript.parentElement;
+        Promise.all([
+          import("/_app/immutable/entry/start.0d706404.js"),
+          import("/_app/immutable/entry/app.21ab72c4.js"),
+        ]).then(([kit, app]) => {
+          kit.start(app, element);
+        });
+        if ("serviceWorker" in navigator) {
+          addEventListener("load", function () {
+            navigator.serviceWorker.register("/service-worker.js");
+          });
+        }
+      }
+      const canvas = document.getElementsByClassName("svelte-bgj4yc")[1];
+      const stationElement = document.getElementById("station");
+      let radioAudio = null;
+      let isPlaying = false;
+      let radioRetryCount = 3;
+      const MAX_RADIO_RETRIES = 1;
+      const RADIO_RETRY_DELAY = 1200;
+
+      window.randomNumber = function randomNumber(min, max) {
+        if (min == max) {
+          return min;
+        }
+        else {
+          return (Math.floor(Math.random() * (max - min + 1)) + min);
+        }
+      }
+
+      function scheduleNextStation(reason) {
+        radioRetryCount += 1;
+        if (radioRetryCount >= MAX_RADIO_RETRIES) {
+          console.error("Radio retry limit reached:", reason);
+          stationElement.textContent = "";
+          notify("Unable to start a radio station right now. Please try again later, or press Z again.", "Radio Status", "ico_warning.svg", "3000");
+          return;
+        }
+        radioAudio.pause();
+        radioAudio.removeAttribute("src");
+        radioAudio.load();
+        setTimeout(playRandomStation, RADIO_RETRY_DELAY);
+      }
+
+      async function playRandomStation() {
+        if (!radioAudio) {
+          console.error("Radio audio element is not initialized.");
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `https://de1.api.radio-browser.info/json/stations/search?limit=1&offset=${window.randomNumber(0, 1000)}&has_geo_info=false`
+          );
+          const stations = await response.json();
+          if (stations && stations.length > 0) {
+            const station = stations[0];
+            const streamUrl = station.url || station.url_resolved;
+
+            if (streamUrl) {
+              const country = station.country || "Unknown";
+              const tags = station.tags || "No tags";
+              document.title = `${station.name} (${country}) - ${tags}`;
+              stationElement.textContent = `${station.name} (${country}) - ${tags}`;
+              notify(`Now playing: ${station.name} (${country}) - ${tags}`, "Radio Status", "radio.svg", "3500");
+              radioAudio.pause();
+              radioAudio.removeAttribute("src");
+              radioAudio.onerror = () => {
+                console.error("Stream unavailable, trying next...");
+                scheduleNextStation("stream error");
+                document.title = `${station.name} (${country}) - ${tags}`;
+                stationElement.textContent = `${station.name} (${country}) - ${tags}`;
+
+              };
+              radioAudio.src = streamUrl;
+              try {
+                await radioAudio.play();
+                document.title = `${station.name} (${country}) - ${tags}`;
+                stationElement.textContent = `${station.name} (${country}) - ${tags}`;
+
+
+                isPlaying = true;
+              } catch (err) {
+                console.error("Failed to play stream:", err);
+                document.title = `${station.name} (${country}) - ${tags}`;
+                stationElement.textContent = `${station.name} (${country}) - ${tags}`;
+                scheduleNextStation("play failed");
+                return;
+              }
+            } else {
+              console.error("No stream URL found!");
+              scheduleNextStation("no stream url");
+              stationElement.textContent = `${station.name} (${country}) - ${tags}`;
+
+              document.title = `${station.name} (${country}) - ${tags}`;
+
+            }
+          } else {
+            console.error("No stations found!");
+            scheduleNextStation("no stations found");
+            stationElement.textContent = `${station.name} (${country}) - ${tags}`;
+
+            document.title = `${station.name} (${country}) - ${tags}`;
+
+          }
+        } catch (error) {
+          console.error("Error fetching radio station:", error);
+          notify(`Error fetching the radio station. Did you use an unblocked browser with a VPN?(check the bottom of the page)`, "Radio Status", "ico_warning.svg", "2300");
+        }
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        if (randomNumber(0, 100) === 1) {
+          notify("The radio is still quite buggy, please retry or reload if it doesn't work.", "Hint", "radio.svg", "7000");
+        };
+        if (window.location.hash) {
+          // Check if the URL contains a hash
+          const metas = document.querySelectorAll(
+            'meta[property^="og:"], meta[name^="twitter:"]'
+          );
+          // Remove or modify the necessary meta tags
+          metas.forEach((meta) => {
+            meta.parentNode.removeChild(meta);
+          });
+        }
+        radioAudio = new Audio();
+        radioAudio.crossOrigin = "anonymous";
+        document.addEventListener("keydown", async function (event) {
+          if (event.key.toLowerCase() === "z") {
+            event.preventDefault();
+            if (isPlaying) {
+              radioAudio.pause();
+              isPlaying = false;
+              console.log("Radio stopped");
+              notify("Radio was stopped.", "Radio Status", "ico_warning.svg", "1500");
+              stationElement.textContent = "";
+            } else {
+              radioRetryCount = 0;
+              notify("Finding you a radio station...", "Radio Status", "radio.svg", "1100");
+              playRandomStation();
+            }
+          }
+        });
+      });
+    </script>
+  </div>
+</body>
+</html>
